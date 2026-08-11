@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CarePulse — Appointment Log (this device)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+<style>
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--slate); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  tr:hover td { background: var(--blue-light); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-6.7-4.35-9.3-8.6C1 9.1 2.3 5.6 5.6 4.7c2-.55 4 .2 5 1.9 1-1.7 3-2.45 5-1.9 3.3.9 4.6 4.4 2.9 7.7C18.7 16.65 12 21 12 21z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">CarePulse</div>
+        <div class="brand-sub">Appointment log (this device)</div>
+      </div>
+    </div>
+    <a href="index.html" class="btn btn-ghost" style="text-decoration:none;">← Back to booking</a>
+  </header>
+
+  <div class="card">
+    <div class="step-head">
+      <h2 class="step-title">Appointments stored on this browser</h2>
+      <p class="step-desc">
+        This list only shows bookings made from <em>this device and browser</em> — it is not a shared
+        database. The reliable copy of every booking is the WhatsApp message sent to the hospital number.
+        Clearing your browser data will clear this list.
+      </p>
+    </div>
+    <div id="tableWrap"></div>
+    <div class="step-actions">
+      <button class="btn btn-ghost" id="clearBtn">Clear this list</button>
+      <span></span>
+    </div>
+  </div>
+
+  <footer class="site-footer">CarePulse Hospital · Local demo log</footer>
+</div>
+
+<script>
+  function load() {
+    const data = JSON.parse(localStorage.getItem("carepulse_appointments") || "[]").reverse();
+    const wrap = document.getElementById("tableWrap");
+    if (data.length === 0) {
+      wrap.innerHTML = '<div class="empty-note">No appointments recorded on this device yet.</div>';
+      return;
+    }
+    wrap.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Patient</th><th>Phone</th><th>Problem</th><th>Doctor</th><th>Date</th><th>Time</th><th>Booked at</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.map(r => `
+            <tr>
+              <td>${r.id}</td>
+              <td>${r.patient.name}<br><span style="color:var(--slate)">${r.patient.age}, ${r.patient.gender}</span></td>
+              <td>${r.patient.phone}</td>
+              <td>${r.department}</td>
+              <td>${r.doctor}</td>
+              <td>${r.date}</td>
+              <td>${r.time}</td>
+              <td>${new Date(r.createdAt).toLocaleString()}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    if (confirm("Clear all locally stored appointments on this device?")) {
+      localStorage.removeItem("carepulse_appointments");
+      load();
+    }
+  });
+  load();
+</script>
+</body>
+</html>

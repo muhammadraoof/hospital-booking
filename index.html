@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CarePulse — Book a Hospital Appointment</title>
+<meta name="description" content="Book a hospital appointment in minutes. Choose your problem, pick a doctor, select a time, and confirm instantly on WhatsApp." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ============ Top bar ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-6.7-4.35-9.3-8.6C1 9.1 2.3 5.6 5.6 4.7c2-.55 4 .2 5 1.9 1-1.7 3-2.45 5-1.9 3.3.9 4.6 4.4 2.9 7.7C18.7 16.65 12 21 12 21z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">CarePulse</div>
+        <div class="brand-sub">Multispeciality Hospital</div>
+      </div>
+    </div>
+    <div class="topbar-note">
+      <span class="wa-dot"></span>
+      Bookings confirmed via WhatsApp
+    </div>
+  </header>
+
+  <!-- ============ Hero ============ -->
+  <section class="hero">
+    <h1>Book your appointment <span class="accent">in under a minute</span></h1>
+    <p>Tell us your problem, pick a doctor and a time that works — we'll send the details straight to our front desk on WhatsApp.</p>
+  </section>
+
+  <!-- ============ Heartbeat progress ============ -->
+  <div class="pulse-progress">
+    <div class="pulse-track">
+      <svg class="pulse-line-svg" viewBox="0 0 1000 44" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="pulseGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#1b4f9c" />
+            <stop offset="100%" stop-color="#ff6f91" />
+          </linearGradient>
+        </defs>
+        <path class="pulse-path" d="M0,22 L160,22 L185,22 L200,6 L215,38 L230,22 L260,22 L410,22 L435,22 L450,6 L465,38 L480,22 L510,22 L660,22 L685,22 L700,6 L715,38 L730,22 L760,22 L910,22 L935,22 L950,6 L965,38 L980,22 L1000,22" />
+        <path id="pulseFill" class="pulse-path-fill" d="M0,22 L160,22 L185,22 L200,6 L215,38 L230,22 L260,22 L410,22 L435,22 L450,6 L465,38 L480,22 L510,22 L660,22 L685,22 L700,6 L715,38 L730,22 L760,22 L910,22 L935,22 L950,6 L965,38 L980,22 L1000,22" />
+      </svg>
+    </div>
+    <div class="pulse-steps" id="pulseSteps">
+      <div class="pulse-step" data-step="1">Your Details</div>
+      <div class="pulse-step" data-step="2">Problem</div>
+      <div class="pulse-step" data-step="3">Doctor</div>
+      <div class="pulse-step" data-step="4">Time</div>
+      <div class="pulse-step" data-step="5">Confirm</div>
+    </div>
+  </div>
+
+  <!-- ============ Card / steps ============ -->
+  <main class="card" id="bookingCard">
+
+    <!-- STEP 1: Patient details -->
+    <section class="step" data-step-panel="1">
+      <div class="step-head">
+        <div class="step-eyebrow">Step 1 of 5</div>
+        <h2 class="step-title">A few details about you</h2>
+        <p class="step-desc">We'll include this in the message sent to the hospital.</p>
+      </div>
+      <div class="field-grid">
+        <div class="field full">
+          <label for="fullName">Full name <span class="req">*</span></label>
+          <input type="text" id="fullName" placeholder="e.g. Anjali Suresh" autocomplete="name" />
+          <div class="field-error" id="err-fullName"></div>
+        </div>
+        <div class="field">
+          <label for="age">Age <span class="req">*</span></label>
+          <input type="number" id="age" min="0" max="120" placeholder="e.g. 29" />
+          <div class="field-error" id="err-age"></div>
+        </div>
+        <div class="field">
+          <label for="gender">Gender <span class="req">*</span></label>
+          <select id="gender">
+            <option value="">Select</option>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Other</option>
+            <option>Prefer not to say</option>
+          </select>
+          <div class="field-error" id="err-gender"></div>
+        </div>
+        <div class="field">
+          <label for="phone">Phone number <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="e.g. 98765 43210" autocomplete="tel" />
+          <div class="field-error" id="err-phone"></div>
+        </div>
+        <div class="field">
+          <label for="email">Email (optional)</label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+        </div>
+      </div>
+      <div class="step-actions">
+        <span></span>
+        <button class="btn btn-primary" id="toStep2">Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: Problem / department -->
+    <section class="step hidden" data-step-panel="2">
+      <div class="step-head">
+        <div class="step-eyebrow">Step 2 of 5</div>
+        <h2 class="step-title">What's the problem?</h2>
+        <p class="step-desc">Choose the area that best matches how you're feeling.</p>
+      </div>
+      <div class="grid-cards" id="deptGrid"></div>
+      <div class="field full" style="margin-top:16px;">
+        <label for="symptoms">Briefly describe your symptoms (optional)</label>
+        <textarea id="symptoms" placeholder="e.g. Mild fever and sore throat for 2 days"></textarea>
+      </div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-back="1">Back</button>
+        <button class="btn btn-primary" id="toStep3" disabled>Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Doctor -->
+    <section class="step hidden" data-step-panel="3">
+      <div class="step-head">
+        <div class="step-eyebrow">Step 3 of 5</div>
+        <h2 class="step-title">Choose your doctor</h2>
+        <p class="step-desc" id="doctorStepDesc">Available doctors for the selected department.</p>
+      </div>
+      <div class="doctor-list" id="doctorList"></div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-back="2">Back</button>
+        <button class="btn btn-primary" id="toStep4" disabled>Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: Date & time -->
+    <section class="step hidden" data-step-panel="4">
+      <div class="step-head">
+        <div class="step-eyebrow">Step 4 of 5</div>
+        <h2 class="step-title">Pick a date & time</h2>
+        <p class="step-desc" id="dateStepDesc">Slots shown match the doctor's available days.</p>
+      </div>
+      <div class="field-grid">
+        <div class="field full">
+          <label for="apptDate">Date <span class="req">*</span></label>
+          <input type="date" id="apptDate" />
+          <div class="field-error" id="err-date"></div>
+        </div>
+      </div>
+      <div id="slotWrap">
+        <div class="empty-note">Pick a date to see available time slots.</div>
+      </div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-back="3">Back</button>
+        <button class="btn btn-primary" id="toStep5" disabled>Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 5: Review & confirm -->
+    <section class="step hidden" data-step-panel="5">
+      <div class="step-head">
+        <div class="step-eyebrow">Step 5 of 5</div>
+        <h2 class="step-title">Review & confirm</h2>
+        <p class="step-desc">Check your details, then send them to the hospital on WhatsApp to confirm your slot.</p>
+      </div>
+      <div class="summary-list" id="summaryList"></div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-back="4">Back</button>
+        <button class="btn btn-whatsapp" id="confirmBtn">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.5-8.3zM12 21.8c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.7 9.7 0 0 1 2.2 12c0-5.4 4.4-9.8 9.8-9.8s9.8 4.4 9.8 9.8-4.4 9.8-9.8 9.8z"/></svg>
+          Confirm & Send on WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- CONFIRMATION -->
+    <section class="step hidden confirm-wrap" data-step-panel="done">
+      <div class="confirm-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2>Appointment request sent</h2>
+      <p>We opened WhatsApp with your appointment details filled in — just hit send there to reach our front desk. They'll confirm your slot shortly.</p>
+      <div class="confirm-id" id="confirmId"></div>
+      <div class="confirm-actions">
+        <button class="btn btn-primary" id="newBookingBtn">Book another appointment</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    CarePulse Hospital · This is a demo booking site · Appointments are confirmed manually by our team on WhatsApp
+  </footer>
+
+</div>
+
+<script src="js/doctors.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
